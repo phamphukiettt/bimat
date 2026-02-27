@@ -25,7 +25,12 @@
 
         .container {
             position: relative;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
         }
 
         /* Phong bì */
@@ -40,7 +45,7 @@
             align-items: center;
             z-index: 10;
             transition: all 0.6s ease;
-            position: relative;
+            position: absolute; /* Giữ cố định vị trí ban đầu */
         }
 
         .envelope::after {
@@ -50,54 +55,59 @@
             font-size: 15px;
         }
 
-        /* Ảnh Loopy từ đường dẫn bạn gửi */
-        .loopy-img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            width: 280px;
-            z-index: 5;
+        /* Khung chứa nội dung sau khi mở */
+        .content-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: scale(0);
             transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border-radius: 20px;
+            opacity: 0;
+            z-index: 5;
         }
 
-        
+        .loopy-img {
+            width: 280px;
+            max-width: 80vw;
+            border-radius: 20px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        /* Khi mở thiệp */
         .open .envelope {
             opacity: 0;
-            transform: scale(0);
+            transform: scale(0) translateY(-100px);
         }
 
-        .open .loopy-img {
-            transform: translate(-50%, -50%) scale(1);
-            animation: wiggle 1s infinite ease-in-out 0.8s;
-        }
-
-        @keyframes wiggle {
-            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
-            25% { transform: translate(-50%, -50%) rotate(5deg) scale(1.05); }
-            75% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.05); }
-        }
-
-        .message {
-            position: absolute;
-            bottom: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            color: var(--pink-text);
-            font-size: 26px;
-            font-weight: bold;
-            opacity: 0;
-            transition: 0.5s 1s;
-            text-shadow: 2px 2px white;
-        }
-
-        .open .message {
+        .open .content-box {
+            transform: scale(1);
             opacity: 1;
         }
 
+        /* Hiệu ứng rung rinh cho cả cụm Loopy và chữ */
+        .open .loopy-img {
+            animation: wiggle 1.5s infinite ease-in-out 0.8s;
+        }
 
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(3deg) scale(1.02); }
+            75% { transform: rotate(-3deg) scale(1.02); }
+        }
+
+        .message {
+            margin-top: 20px;
+            color: var(--pink-text);
+            font-size: clamp(18px, 5vw, 26px); /* Tự động co giãn theo màn hình */
+            font-weight: bold;
+            text-shadow: 2px 2px white;
+            text-align: center;
+            padding: 0 20px;
+            line-height: 1.4;
+        }
+
+        /* Hiệu ứng hạt trái tim */
         .heart {
             position: absolute;
             pointer-events: none;
@@ -116,9 +126,10 @@
     <div class="container" id="mainCard">
         <div class="envelope"></div>
         
-        <img class="loopy-img" src="https://i.etsystatic.com/24640459/r/il/b73910/7715820014/il_680x540.7715820014_71l3.jpg" alt="Loopy Hồng Nga">
-
-        <div class="message">Loopy tới rồi vui lên nhé, yêu em !!! 🎀</div>
+        <div class="content-box">
+            <img class="loopy-img" src="https://i.etsystatic.com/24640459/r/il/b73910/7715820014/il_680x540.7715820014_71l3.jpg" alt="Loopy Hồng Nga">
+            <div class="message">Loopy tới rồi vui lên nhé,<br>yêu em !!! 🎀</div>
+        </div>
     </div>
 
     <script>
@@ -127,7 +138,6 @@
             if (!card.classList.contains('open')) {
                 card.classList.add('open');
                 
-
                 for (let i = 0; i < 35; i++) {
                     const heart = document.createElement('div');
                     heart.innerHTML = ['💖', '🌸', '✨', '🎀'][Math.floor(Math.random() * 4)];
@@ -147,6 +157,4 @@
         }
     </script>
 </body>
-
 </html>
-
