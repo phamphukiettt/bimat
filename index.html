@@ -44,7 +44,7 @@
         }
 
         .envelope::after {
-            content: "Mở quà cho Hồng Nga 🎁";
+            content: "Quà cho Hồng Nga 🎁";
             color: white;
             font-weight: bold;
             font-size: 15px;
@@ -56,13 +56,13 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0);
-            width: 280px; /* Điều chỉnh kích thước vừa vặn */
+            width: 280px;
             z-index: 5;
             transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border-radius: 20px;
         }
 
-        /* Khi mở thiệp */
+        
         .open .envelope {
             opacity: 0;
             transform: scale(0);
@@ -73,7 +73,6 @@
             animation: wiggle 1s infinite ease-in-out 0.8s;
         }
 
-        /* Hiệu ứng rung rinh */
         @keyframes wiggle {
             0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
             25% { transform: translate(-50%, -50%) rotate(5deg) scale(1.05); }
@@ -98,7 +97,7 @@
             opacity: 1;
         }
 
-        /* Hiệu ứng hạt trái tim */
+
         .heart {
             position: absolute;
             pointer-events: none;
@@ -119,7 +118,7 @@
         
         <img class="loopy-img" src="https://i.etsystatic.com/24640459/r/il/b73910/7715820014/il_680x540.7715820014_71l3.jpg" alt="Loopy Hồng Nga">
 
-        <div class="message">Tèn tén ten! Loopy đây rồi! 🎀</div>
+        <div class="message">Tèn tén ten! Loopy tới rồi vui lên nhé, yêu em !!! 🎀</div>
     </div>
 
     <script>
@@ -128,7 +127,7 @@
             if (!card.classList.contains('open')) {
                 card.classList.add('open');
                 
-                // Hiệu ứng nổ tim lấp lánh
+
                 for (let i = 0; i < 35; i++) {
                     const heart = document.createElement('div');
                     heart.innerHTML = ['💖', '🌸', '✨', '🎀'][Math.floor(Math.random() * 4)];
@@ -148,4 +147,5 @@
         }
     </script>
 </body>
+
 </html>
